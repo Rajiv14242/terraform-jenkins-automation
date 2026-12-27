@@ -2,7 +2,7 @@ resource "aws_security_group" "sg-alb" {
   name        = "alb-sg-${var.environment}"
   description = "security group for application load balancer"
   vpc_id      = aws_vpc.my-vpc.id
-    ingress {
+  ingress {
     description = "HTTP from Internet"
     from_port   = 80
     to_port     = 80
@@ -17,14 +17,14 @@ resource "aws_security_group" "sg-alb" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
-   egress {
+  egress {
     description = "Allow all outbound"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
-    tags = {
+  tags = {
     Name = "alb-sg-${var.environment}"
   }
 }
@@ -34,30 +34,30 @@ resource "aws_security_group" "app-sg" {
   name        = "app-sg-${var.environment}"
   description = "security group for ec2 instances"
   vpc_id      = aws_vpc.my-vpc.id
-    ingress {
-    description = "HTTP from Internet"
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    security_groups = [ aws_security_group.sg-alb.id ]
-  }
-
   ingress {
-    description = "HTTPS from Internet"
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
+    description     = "HTTP from Internet"
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
     security_groups = [aws_security_group.sg-alb.id]
   }
 
-   egress {
+  ingress {
+    description     = "HTTPS from Internet"
+    from_port       = 443
+    to_port         = 443
+    protocol        = "tcp"
+    security_groups = [aws_security_group.sg-alb.id]
+  }
+
+  egress {
     description = "Allow all outbound"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
-    tags = {
+  tags = {
     Name = "app-sg-${var.environment}"
   }
 }

@@ -6,32 +6,32 @@ resource "aws_autoscaling_group" "my-asg" {
   health_check_type         = "ELB"
   desired_capacity          = var.desired_capacity
   force_delete              = true
-  target_group_arns = [aws_lb_target_group.my-target-group.arn]
-#   placement_group           = aws_placement_group.test.id
-#   launch_configuration      = aws_launch_configuration.foobar.name
-launch_template {
-   id      = aws_launch_template.myLaunchTemplate.id
+  target_group_arns         = [aws_lb_target_group.my-target-group.arn]
+  #   placement_group           = aws_placement_group.test.id
+  #   launch_configuration      = aws_launch_configuration.foobar.name
+  launch_template {
+    id      = aws_launch_template.myLaunchTemplate.id
     version = "$Latest"
-}
-  vpc_zone_identifier       = aws_subnet.privateSubnet[*].id
-#   instance_maintenance_policy {
-#     min_healthy_percentage = 90
-#     max_healthy_percentage = 120
-#   }
+  }
+  vpc_zone_identifier = aws_subnet.privateSubnet[*].id
+  #   instance_maintenance_policy {
+  #     min_healthy_percentage = 90
+  #     max_healthy_percentage = 120
+  #   }
 
-#   initial_lifecycle_hook {
-#     name                 = "foobar"
-#     default_result       = "CONTINUE"
-#     heartbeat_timeout    = 2000
-#     lifecycle_transition = "autoscaling:EC2_INSTANCE_LAUNCHING"
+  #   initial_lifecycle_hook {
+  #     name                 = "foobar"
+  #     default_result       = "CONTINUE"
+  #     heartbeat_timeout    = 2000
+  #     lifecycle_transition = "autoscaling:EC2_INSTANCE_LAUNCHING"
 
-#     notification_metadata = jsonencode({
-#       foo = "bar"
-#     })
+  #     notification_metadata = jsonencode({
+  #       foo = "bar"
+  #     })
 
-#     notification_target_arn = "arn:aws:sqs:us-east-1:444455556666:queue1*"
-#     role_arn                = "arn:aws:iam::123456789012:role/S3Access"
-#   }
+  #     notification_target_arn = "arn:aws:sqs:us-east-1:444455556666:queue1*"
+  #     role_arn                = "arn:aws:iam::123456789012:role/S3Access"
+  #   }
 
   tag {
     key                 = "Name"
@@ -39,64 +39,64 @@ launch_template {
     propagate_at_launch = true
   }
 
-#   timeouts {
-#     delete = "15m"
-#   }
+  #   timeouts {
+  #     delete = "15m"
+  #   }
 
-  
+
 }
 
 
 resource "aws_launch_template" "myLaunchTemplate" {
   name = "myLaunchTemplate-${var.environment}"
-#   security_group_names = [ aws_security_group.app-sg.id,aws_security_group.allow_ssh.id ]
-#   block_device_mappings {
-#     device_name = "/dev/sdf"
+  #   security_group_names = [ aws_security_group.app-sg.id,aws_security_group.allow_ssh.id ]
+  #   block_device_mappings {
+  #     device_name = "/dev/sdf"
 
-#     ebs {
-#       volume_size = 20
-#     }
-#   }
+  #     ebs {
+  #       volume_size = 20
+  #     }
+  #   }
 
-#   capacity_reservation_specification {
-#     capacity_reservation_preference = "open"
-#   }
+  #   capacity_reservation_specification {
+  #     capacity_reservation_preference = "open"
+  #   }
 
-#   cpu_options {
-#     core_count       = 4
-#     threads_per_core = 2
-#   }
+  #   cpu_options {
+  #     core_count       = 4
+  #     threads_per_core = 2
+  #   }
 
-#   credit_specification {
-#     cpu_credits = "standard"
-#   }
+  #   credit_specification {
+  #     cpu_credits = "standard"
+  #   }
 
-#   disable_api_stop        = true
-#   disable_api_termination = true
+  #   disable_api_stop        = true
+  #   disable_api_termination = true
 
-#   ebs_optimized = true
+  #   ebs_optimized = true
 
-#   iam_instance_profile {
-#     name = "test"
-#   }
+  #   iam_instance_profile {
+  #     name = "test"
+  #   }
 
   image_id = "ami-009021b1fbee28d00"
 
-#   instance_initiated_shutdown_behavior = "terminate"
+  #   instance_initiated_shutdown_behavior = "terminate"
 
-#   instance_market_options {
-#     market_type = "spot"
-#   }
+  #   instance_market_options {
+  #     market_type = "spot"
+  #   }
 
   instance_type = var.instance_type
 
-#   kernel_id = "test"
+  #   kernel_id = "test"
 
-#   key_name = "test"
+  #   key_name = "test"
 
-#   license_specification {
-#     license_configuration_arn = "arn:aws:license-manager:eu-west-1:123456789012:license-configuration:lic-0123456789abcdef0123456789abcdef"
-#   }
+  #   license_specification {
+  #     license_configuration_arn = "arn:aws:license-manager:eu-west-1:123456789012:license-configuration:lic-0123456789abcdef0123456789abcdef"
+  #   }
 
   metadata_options {
     http_endpoint               = "enabled"
@@ -109,21 +109,21 @@ resource "aws_launch_template" "myLaunchTemplate" {
     enabled = true
   }
 
-#   network_performance_options {
-#     bandwidth_weighting = "vpc-1"
-#   }
+  #   network_performance_options {
+  #     bandwidth_weighting = "vpc-1"
+  #   }
 
-#   network_interfaces {
-#     associate_public_ip_address = true
-#   }
+  #   network_interfaces {
+  #     associate_public_ip_address = true
+  #   }
 
-#   placement {
-#     availability_zone = "us-west-2a"
-#   }
+  #   placement {
+  #     availability_zone = "us-west-2a"
+  #   }
 
-#   ram_disk_id = "test"
+  #   ram_disk_id = "test"
 
-  vpc_security_group_ids = [aws_security_group.app-sg.id,aws_security_group.allow_ssh.id]
+  vpc_security_group_ids = [aws_security_group.app-sg.id, aws_security_group.allow_ssh.id]
 
   tag_specifications {
     resource_type = "instance"
