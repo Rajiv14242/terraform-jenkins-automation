@@ -1,10 +1,10 @@
 resource "aws_autoscaling_group" "my-asg" {
   name                      = "my-asg-${var.environment}"
-  max_size                  = 5
-  min_size                  = 1
+  max_size                  = var.max_size
+  min_size                  = var.min_size
   health_check_grace_period = 300
   health_check_type         = "ELB"
-  desired_capacity          = 2
+  desired_capacity          = var.desired_capacity
   force_delete              = true
   target_group_arns = [aws_lb_target_group.my-target-group.arn]
 #   placement_group           = aws_placement_group.test.id
@@ -88,7 +88,7 @@ resource "aws_launch_template" "myLaunchTemplate" {
 #     market_type = "spot"
 #   }
 
-  instance_type = "t3.micro"
+  instance_type = var.instance_type
 
 #   kernel_id = "test"
 
