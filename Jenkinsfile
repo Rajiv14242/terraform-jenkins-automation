@@ -22,25 +22,15 @@ pipeline {
             steps {
                 script {
                     def targetBranch = env.CHANGE_TARGET ?: env.BRANCH_NAME
+                    def environments = [main: 'prod', test: 'test', dev: 'dev']
+                    if (!environments.containsKey(targetBranch)) {
+                     error("Unsupported branch: ${targetBranch}")
+                    }
+                    env.DEPLOY_ENV = environments[targetBranch]
+                    env.TF_VAR_FILE = "${env.DEPLOY_ENV}.tfvars"
 
-                    if (targetBranch == 'main') {
-                        env.TF_WORKSPACE = 'prod'
-                        env.TF_VAR_FILE = 'prod.tfvars'
-                    }
-                    else if (targetBranch == 'test') {
-                        env.TF_WORKSPACE = 'test'
-                        env.TF_VAR_FILE = 'test.tfvars'
-                    }
-                    else if (targetBranch == 'dev') {
-                        env.TF_WORKSPACE = 'dev'
-                        env.TF_VAR_FILE = 'dev.tfvars'
-                    }
-                    else {
-                        error("Unsupported branch: ${targetBranch}")
-                    }
-
-                    echo "Selected Environment: ${env.TF_WORKSPACE}"
-                    echo "Selected Variable File: ${env.TF_VAR_FILE}"
+                     echo "Selected Environment: ${env.DEPLOY_ENV}"
+                     echo "Selected Variable File: ${env.TF_VAR_FILE}"
                 }
             }
         }
@@ -102,8 +92,8 @@ pipeline {
         stage('Select Workspace') {
             steps {
                 sh '''
-                    terraform workspace select "$TF_WORKSPACE" || \
-                    terraform workspace new "$TF_WORKSPACE"
+                    terraform workspace select "$DEPLOY_ENV" || \
+                    terraform workspace new "$DEPLOY_ENV" 
                 '''
             }
         }
