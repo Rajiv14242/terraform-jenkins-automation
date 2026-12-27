@@ -1,7 +1,7 @@
 
 pipeline {
     agent {
-        label 'worker-node'
+        label 'remoteNode'
     }
 
     environment {
